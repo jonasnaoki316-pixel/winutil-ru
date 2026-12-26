@@ -1104,7 +1104,7 @@
                     Background="{DynamicResource ButtonInstallBackgroundColor}" Foreground="white" FontWeight="Bold" Name="WPFTab1BT">
                     <ToggleButton.Content>
                         <TextBlock Style="{StaticResource TabButtonLabel}" Background="Transparent" Foreground="{DynamicResource ButtonInstallForegroundColor}">
-                            <Underline>I</Underline>nstall
+                            Установка
                         </TextBlock>
                     </ToggleButton.Content>
                 </ToggleButton>
@@ -1112,7 +1112,7 @@
                     Background="{DynamicResource ButtonTweaksBackgroundColor}" Foreground="{DynamicResource ButtonTweaksForegroundColor}" FontWeight="Bold" Name="WPFTab2BT">
                     <ToggleButton.Content>
                         <TextBlock Style="{StaticResource TabButtonLabel}" Background="Transparent" Foreground="{DynamicResource ButtonTweaksForegroundColor}">
-                            <Underline>T</Underline>weaks
+                            Твики
                         </TextBlock>
                     </ToggleButton.Content>
                 </ToggleButton>
@@ -1120,7 +1120,7 @@
                     Background="{DynamicResource ButtonConfigBackgroundColor}" Foreground="{DynamicResource ButtonConfigForegroundColor}" FontWeight="Bold" Name="WPFTab3BT">
                     <ToggleButton.Content>
                         <TextBlock Style="{StaticResource TabButtonLabel}" Background="Transparent" Foreground="{DynamicResource ButtonConfigForegroundColor}">
-                            <Underline>C</Underline>onfig
+                            Система
                         </TextBlock>
                     </ToggleButton.Content>
                 </ToggleButton>
@@ -1128,7 +1128,7 @@
                     Background="{DynamicResource ButtonUpdatesBackgroundColor}" Foreground="{DynamicResource ButtonUpdatesForegroundColor}" FontWeight="Bold" Name="WPFTab4BT">
                     <ToggleButton.Content>
                         <TextBlock Style="{StaticResource TabButtonLabel}" Background="Transparent" Foreground="{DynamicResource ButtonUpdatesForegroundColor}">
-                            <Underline>U</Underline>pdates
+                            Обновления
                         </TextBlock>
                     </ToggleButton.Content>
                 </ToggleButton>
@@ -1136,7 +1136,7 @@
                     Background="{DynamicResource ButtonWin11ISOBackgroundColor}" Foreground="{DynamicResource ButtonWin11ISOForegroundColor}" FontWeight="Bold" Name="WPFTab5BT">
                     <ToggleButton.Content>
                         <TextBlock Style="{StaticResource TabButtonLabel}" Background="Transparent" Foreground="{DynamicResource ButtonWin11ISOForegroundColor}">
-                            <Underline>W</Underline>in11 Creator
+                            ISO Win11
                         </TextBlock>
                     </ToggleButton.Content>
                 </ToggleButton>
@@ -1581,8 +1581,8 @@
                             <Border Grid.ColumnSpan="2" Grid.Row="2" Grid.Column="0" Style="{StaticResource BorderStyle}">
                                 <StackPanel Background="Transparent" Orientation="Horizontal" HorizontalAlignment="Left">
                                     <TextBlock Padding="10">
-                                        Note: Hover over items to get a better description. Please be careful as many of these tweaks will heavily modify your system.
-                                        <LineBreak/>Recommended selections are for normal users and if you are unsure do NOT check anything else!
+                                        Наведите указатель на параметр, чтобы прочитать описание. Будьте осторожны: многие настройки существенно меняют работу системы.
+                                        <LineBreak/>Если вы не уверены в последствиях, используйте только рекомендованные параметры.
                                     </TextBlock>
                                 </StackPanel>
                             </Border>
@@ -2073,8 +2073,7 @@
                                     <TextBlock Text="&#xE958;" Style="{StaticResource Win11StepHero}"/>
                                     <TextBlock Style="{StaticResource Win11StepTitle}" Text="Select your Windows 11 ISO"/>
                                     <TextBlock Style="{StaticResource Win11StepSubtitle}">
-                                        Choose an official Windows 11 ISO downloaded from Microsoft. It will be
-                                        mounted and checked before anything is changed.
+                                        Выберите официальный образ Windows 11 с сайта Microsoft. Перед изменениями программа подключит и проверит его.
                                     </TextBlock>
 
                                     <Border Style="{StaticResource Win11FormPanel}" Margin="0,0,0,16">
@@ -2119,12 +2118,10 @@
                                                 <Run Text=" You must use an official Microsoft ISO"/>
                                             </TextBlock>
                                             <TextBlock Style="{StaticResource Win11StepBody}">
-                                                Third-party, pre-modified, or unofficial images are not supported
-                                                and may produce broken results. This is only meant for fresh and
-                                                new Windows installs.
+                                                Сторонние и изменённые образы не поддерживаются и могут привести к ошибкам. Используйте образ только для чистой установки Windows.
                                             </TextBlock>
                                             <TextBlock Style="{StaticResource Win11StepBody}" Margin="0,0,0,12">
-                                                On the download page choose Windows 11, your language, and 64-bit (x64).
+                                                Выберите Windows 11, нужный язык и 64-разрядную версию (x64).
                                             </TextBlock>
                                             <Button Name="WPFWin11ISODownloadLink"
                                                     Style="{StaticResource Win11StepButton}" Tag="&#xE8A7;" Content="Open Microsoft Download Page"/>
@@ -2139,8 +2136,7 @@
                                     <TextBlock Text="&#xE713;" Style="{StaticResource Win11StepHero}"/>
                                     <TextBlock Style="{StaticResource Win11StepTitle}" Text="Modify the image"/>
                                     <TextBlock Style="{StaticResource Win11StepSubtitle}">
-                                        Pick what goes into the image, then start. This takes several minutes
-                                        depending on your hardware.
+                                        Выберите параметры образа и запустите обработку. Она займёт несколько минут.
                                     </TextBlock>
 
                                     <Border Name="WPFWin11ISOVerifyResultPanel"
@@ -2230,8 +2226,7 @@
                                     <TextBlock Text="&#xE88E;" Style="{StaticResource Win11StepHero}"/>
                                     <TextBlock Style="{StaticResource Win11StepTitle}" Text="Your image is ready"/>
                                     <TextBlock Style="{StaticResource Win11StepSubtitle}">
-                                        Save the modified image as an ISO file, or write it straight to a USB
-                                        drive you can boot from.
+                                        Сохраните образ в файл ISO или запишите его на загрузочный USB-накопитель.
                                     </TextBlock>
 
                                     <Border Name="WPFWin11ISODonePanel"
@@ -2446,7 +2441,7 @@
                             <Border Grid.Row="2" Style="{StaticResource BorderStyle}" Margin="5,15,5,5">
                                 <WrapPanel Background="Transparent" Orientation="Horizontal" HorizontalAlignment="Left">
                                     <TextBlock Padding="10" TextWrapping="Wrap" Foreground="{DynamicResource MainForegroundColor}">
-                                        Note: Select the Windows AppX packages you wish to install or remove.
+                                        Выберите пакеты Windows AppX для установки или удаления.
                                         <LineBreak/>'Install Selected' registers a local manifest for the current user when available, then falls back to the Microsoft Store.
                                         <LineBreak/>'Remove Selected' removes packages for all users and stops new profiles from getting them by default.
                                     </TextBlock>

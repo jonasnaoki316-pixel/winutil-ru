@@ -7,17 +7,36 @@ $OFS = "`r`n"
 # Variable to sync between runspaces
 $sync = [Hashtable]::Synchronized(@{})
 $sync.configs = @{}
+$ru = Get-Content -Encoding UTF8 -Path locales\ru-RU.json -Raw | ConvertFrom-Json
 
-$script = (Get-Content -Path scripts\start.ps1) -replace '#{replaceme}', (Get-Date -Format 'yy.MM.dd')
+$script = (Get-Content -Encoding UTF8 -Path scripts\start.ps1) -replace '#{replaceme}', (Get-Date -Format 'yy.MM.dd')
 $isLocalCompile = -not [string]::Equals($env:GITHUB_ACTIONS, "true", [StringComparison]::OrdinalIgnoreCase)
 $script = $script -replace '#{islocalcompile}', $isLocalCompile.ToString().ToLowerInvariant()
 
 $script += Get-ChildItem -Path functions -Recurse -File | ForEach-Object {
-    Get-Content -Path $_.FullName -Raw
+    Get-Content -Encoding UTF8 -Path $_.FullName -Raw
 }
 
 Get-ChildItem config -File -Filter *.json | ForEach-Object {
-    $obj = Get-Content -Path $_.FullName -Raw | ConvertFrom-Json
+    $obj = Get-Content -Encoding UTF8 -Path $_.FullName -Raw | ConvertFrom-Json
+
+    # Localize only display fields. Preserve category IDs, registry states and package names.
+    $section = $_.BaseName
+    if ($section -in @("tweaks", "feature", "appnavigation", "applications", "appx")) {
+        foreach ($entry in $obj.PSObject.Properties) {
+            $item = $entry.Value
+            if ($section -in @("tweaks", "feature", "appnavigation") -and $item.Content) {
+                $label = $ru.labels.($item.Content)
+                if ($label) { $item.Content = $label }
+                else { Write-Warning "Missing ru-RU label: $section/$($entry.Name)" }
+            }
+            if ($item.Description) {
+                $description = $ru.descriptions.($item.Description)
+                if ($description) { $item.Description = $description }
+                else { Write-Warning "Missing ru-RU description: $section/$($entry.Name)" }
+            }
+        }
+    }
 
     if ($_.Name -eq "applications.json") {
         $fixed = [ordered]@{}
@@ -43,15 +62,27 @@ $iconsObject = [pscustomobject]$icons
 $sync.configs["icons"] = $iconsObject
 $script += "`$sync.configs.icons = @'`r`n$($iconsObject | ConvertTo-Json)`r`n'@ | ConvertFrom-Json"
 
-$xaml = Get-Content -Path xaml\inputXML.xaml -Raw
+$script += "`$sync.RussianCategories = @'`r`n$($ru.categories | ConvertTo-Json)`r`n'@ | ConvertFrom-Json"
+
+$xaml = Get-Content -Encoding UTF8 -Path xaml\inputXML.xaml -Raw
+# Hidden tab headers double as routing keys. Keep those in English.
+$xaml = [regex]::Replace($xaml, '(Content|Text|Header|ToolTip|AutomationProperties.Name)="([^"]+)"', {
+    param($match)
+    $source = $match.Groups[2].Value
+    $translated = $ru.interface.$source
+    if ($translated) { return $match.Groups[1].Value + '="' + $translated + '"' }
+    return $match.Value
+})
 $script += "`$inputXML = @'`r`n$xaml`r`n'@"
 
-$autounattendXml = Get-Content -Path tools\autounattend.xml -Raw
+$autounattendXml = Get-Content -Encoding UTF8 -Path tools\autounattend.xml -Raw
 $script += "`$WinUtilAutounattendXml = @'`r`n$autounattendXml`r`n'@"
 
-$script += Get-Content -Path scripts\main.ps1 -Raw
+$script += Get-Content -Encoding UTF8 -Path scripts\main.ps1 -Raw
 
-Set-Content -Path winutil.ps1 -Value $script
+# Windows PowerShell 5.1 needs the BOM to recognize Cyrillic on any system locale.
+$encoding = if ($PSVersionTable.PSVersion.Major -ge 6) { "utf8BOM" } else { "UTF8" }
+Set-Content -Encoding $encoding -Path winutil.ps1 -Value $script
 
 if ($Run) {
     .\Winutil.ps1
