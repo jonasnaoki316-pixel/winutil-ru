@@ -7,8 +7,8 @@ function Invoke-WPFExportEnvironmentReport {
 
     try {
         $includeLogs = (Show-WinUtilMessage `
-            -Message "Also include the last 7 days of WinUtil logs? The companion file contains raw logs and may include local paths, commands, and error details. Review it before sharing." `
-            -Title "Environment Report" -Button "YesNo" -Icon "Question") -eq "Yes"
+            -Message "Включить журналы WinUtil за последние 7 дней? Отдельный файл может содержать локальные пути, команды и сведения об ошибках. Проверьте его перед отправкой." `
+            -Title "Отчёт о системе" -Button "YesNo" -Icon "Question") -eq "Yes"
 
         Add-Type -AssemblyName System.Windows.Forms
         $dialog = [System.Windows.Forms.SaveFileDialog]::new()
@@ -29,14 +29,14 @@ function Invoke-WPFExportEnvironmentReport {
         if (Test-Path -LiteralPath $logsPath) {
             if (-not $includeLogs) {
                 Show-WinUtilMessage `
-                    -Message "A logs file already exists at:`n$logsPath`n`nChoose another report filename or include and replace the existing logs." `
-                    -Title "Environment Report" -Button "OK" -Icon "Warning" | Out-Null
+                    -Message "Файл журналов уже существует:`n$logsPath`n`nВыберите другое имя отчёта или включите журналы и замените существующие." `
+                    -Title "Отчёт о системе" -Button "OK" -Icon "Warning" | Out-Null
                 return
             }
 
             $replaceLogs = (Show-WinUtilMessage `
-                -Message "A logs file already exists at:`n$logsPath`n`nReplace it?" `
-                -Title "Environment Report" -Button "YesNo" -Icon "Warning") -eq "Yes"
+                -Message "Файл журналов уже существует:`n$logsPath`n`nЗаменить его?" `
+                -Title "Отчёт о системе" -Button "YesNo" -Icon "Warning") -eq "Yes"
             if (-not $replaceLogs) {
                 return
             }
@@ -52,12 +52,12 @@ function Invoke-WPFExportEnvironmentReport {
         } -ScriptBlock {
             param($JsonPath, $LogsPath, $IncludeLogs)
 
-            Step-WinUtilJob -Status "Collecting environment report" -Percent 10
+            Step-WinUtilJob -Status "Подготовка отчёта о системе" -Percent 10
             $report = Get-WinUtilEnvironmentReport
             $json = $report | ConvertTo-Json -Depth 6
 
             if ($IncludeLogs) {
-                Step-WinUtilJob -Status "Collecting recent WinUtil logs" -Percent 60
+                Step-WinUtilJob -Status "Сбор журналов WinUtil" -Percent 60
                 $logs = Get-WinUtilRecentLogs
             }
 
@@ -66,11 +66,11 @@ function Invoke-WPFExportEnvironmentReport {
                 -LogsPath $LogsPath -Logs $logs -IncludeLogs:$IncludeLogs
 
             Write-WinUtilLog -Component "EnvironmentReport" -Message "Environment report exported to $JsonPath."
-            Step-WinUtilJob -Status "Environment export completed" -Percent 100
+            Step-WinUtilJob -Status "Отчёт сохранён" -Percent 100
         }
     } catch {
         Write-WinUtilLog -Component "EnvironmentReport" -Level "ERROR" -Message "Environment report export failed: $($_.Exception.Message)"
-        Show-WinUtilMessage -Message "The environment report could not be exported. $($_.Exception.Message)" `
-            -Title "Environment Report" -Button "OK" -Icon "None" | Out-Null
+        Show-WinUtilMessage -Message "Не удалось сохранить отчёт о системе. $($_.Exception.Message)" `
+            -Title "Отчёт о системе" -Button "OK" -Icon "None" | Out-Null
     }
 }

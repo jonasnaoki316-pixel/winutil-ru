@@ -7,7 +7,7 @@ function Invoke-WPFAppxRemoval {
     #>
 
     if ($null -eq $sync.selectedAppx -or $sync.selectedAppx.Count -eq 0) {
-        Show-WinUtilMessage -Message "No AppX Package selected" -Title "Error" -Button "OK" -Icon "Error"
+        Show-WinUtilMessage -Message "Не выбран ни один пакет AppX." -Title "Ошибка" -Button "OK" -Icon "Error"
         return
     }
 
@@ -25,7 +25,7 @@ function Invoke-WPFAppxRemoval {
             $key = $Selected[$index]
             $app = $Apps[$key]
             $position = $index + 1
-            Step-WinUtilJob -Status "Removing $($app.Content) ($position/$total)" -Percent ([int](($index / $total) * 90))
+            Step-WinUtilJob -Status "Удаление: $($app.Content) ($position/$total)" -Percent ([int](($index / $total) * 90))
 
             if ($key -eq "WPFAppxMicrosoft_XboxGamingOverlay") {
                 # Making sure Game Bar isn't running
@@ -53,11 +53,11 @@ function Invoke-WPFAppxRemoval {
                 Get-Package -Name "Microsoft Teams*" -ErrorAction SilentlyContinue | Uninstall-Package -Force
             }
 
-            Step-WinUtilJob -Status "Removed $($app.Content) ($position/$total)" -Percent ([int](($position / $total) * 90))
+            Step-WinUtilJob -Status "Удалено: $($app.Content) ($position/$total)" -Percent ([int](($position / $total) * 90))
         }
 
         if ($packageList.Count -gt 0) {
-            Step-WinUtilJob -Status "Removing provisioned AppX packages" -Percent 90
+            Step-WinUtilJob -Status "Удаление подготовленных пакетов AppX" -Percent 90
             Remove-WinUtilProvisionedAPPX -PackageList $packageList.ToArray()
         }
     }

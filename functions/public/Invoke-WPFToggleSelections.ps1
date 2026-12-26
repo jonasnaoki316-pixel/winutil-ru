@@ -14,7 +14,7 @@ function Invoke-WPFToggleSelections {
     $toggles = @($sync.selectedToggles)
 
     if ($toggles.Count -eq 0) {
-        Show-WinUtilMessage -Message "No toggles are selected." -Title "WinUtil" -Button "OK" -Icon "Warning" | Out-Null
+        Show-WinUtilMessage -Message "Не выбран ни один переключатель." -Title "WinUtil" -Button "OK" -Icon "Warning" | Out-Null
         return
     }
 
@@ -29,7 +29,7 @@ function Invoke-WPFToggleSelections {
         $completed = 0
 
         foreach ($toggle in $Toggles) {
-            Step-WinUtilJob -Status "Applying $toggle ($($completed + 1)/$total)" -Percent ([int](($completed / $total) * 100))
+            Step-WinUtilJob -Status "Применение: $toggle ($($completed + 1)/$total)" -Percent ([int](($completed / $total) * 100))
             Measure-WinUtilStep -Scope "Toggles" -Name $toggle -ScriptBlock {
                 Invoke-WinUtilTweaks $toggle
             }

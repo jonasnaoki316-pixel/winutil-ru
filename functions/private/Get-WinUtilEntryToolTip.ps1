@@ -18,8 +18,8 @@ function Get-WinUtilEntryToolTip {
     )
 
     if ([string]::IsNullOrWhiteSpace($Description)) {
-        return "Preset key: $Key"
+        return "Ключ профиля: $Key"
     }
 
-    return "$Description`n`nPreset key: $Key"
+    return "$Description`n`nКлюч профиля: $Key"
 }

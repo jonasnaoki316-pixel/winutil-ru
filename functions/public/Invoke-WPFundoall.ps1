@@ -9,7 +9,7 @@ function Invoke-WPFundoall {
     $tweaks = $sync.selectedTweaks
 
     if ($tweaks.count -eq 0) {
-        Show-WinUtilMessage -Message "Please check the tweaks you wish to undo." -Title "WinUtil" -Button "OK" -Icon "Warning"
+        Show-WinUtilMessage -Message "Отметьте настройки, которые нужно отменить." -Title "WinUtil" -Button "OK" -Icon "Warning"
         return
     }
 
@@ -23,7 +23,7 @@ function Invoke-WPFundoall {
 
         for ($i = 0; $i -lt $total; $i++) {
             $tweakLabel = Get-WinUtilTweakDisplayName -Key $Tweaks[$i]
-            Step-WinUtilJob -Status "Undoing $tweakLabel ($($i + 1)/$total)" -Percent ([int](($i / $total) * 100))
+            Step-WinUtilJob -Status "Отмена: $tweakLabel ($($i + 1)/$total)" -Percent ([int](($i / $total) * 100))
             Measure-WinUtilStep -Scope "Undo tweaks" -Name $Tweaks[$i] -ScriptBlock {
                 Invoke-WinUtiltweaks $Tweaks[$i] -undo $true
             }

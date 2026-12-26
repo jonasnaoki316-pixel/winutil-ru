@@ -111,7 +111,7 @@ function Invoke-WPFImpex {
                     }
 
                     if (-not $flattenedJson) {
-                        Show-WinUtilMessage -Message "The selected file contains no settings to import. No changes have been made." -Title "Empty Configuration" -Button "OK" -Icon "Warning" | Out-Null
+                        Show-WinUtilMessage -Message "В файле нет настроек для импорта. Изменения не внесены." -Title "Пустая конфигурация" -Button "OK" -Icon "Warning" | Out-Null
                         return
                     }
 
@@ -132,7 +132,7 @@ function Invoke-WPFImpex {
 
                         if ($skippedSelections.Count -eq @($flattenedJson).Count) {
                             if ($sync.Form) {
-                                Show-WinUtilMessage -Message "This legacy configuration contains no settings supported by this version of WinUtil. No changes have been made." -Title "Unsupported Legacy Configuration" -Icon "Warning" | Out-Null
+                                Show-WinUtilMessage -Message "Эта версия WinUtil не поддерживает параметры из старой конфигурации. Изменения не внесены." -Title "Устаревшая конфигурация" -Icon "Warning" | Out-Null
                             }
                             return
                         }
@@ -143,7 +143,7 @@ function Invoke-WPFImpex {
                                 $skippedDisplay += "`n...and $($skippedSelections.Count - 10) more. See the WinUtil log for details."
                             }
                             if ($sync.Form) {
-                                Show-WinUtilMessage -Message "Supported settings were imported. The following retired settings were skipped:`n`n$skippedDisplay" -Title "Legacy Configuration Partially Imported" -Icon "Warning" | Out-Null
+                                Show-WinUtilMessage -Message "Поддерживаемые параметры загружены. Пропущены устаревшие параметры:`n`n$skippedDisplay" -Title "Настройки импортированы частично" -Icon "Warning" | Out-Null
                             }
                         }
                     } else {

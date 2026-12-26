@@ -78,7 +78,7 @@ Describe "App entries" {
             $checkbox = Initialize-InstallAppEntries -TargetElement $script:panel -AppKeys WPFInstallTestApp
 
             $checkbox.Content.Children[1].Text | Should -Be 'R&D "Tool" <beta>'
-            $script:panel.Children[0].ToolTip | Should -Be "Fast & `"free`"`nsecond line`n`nPreset key: WPFInstallTestApp"
+            $script:panel.Children[0].ToolTip | Should -Be "Fast & `"free`"`nsecond line`n`nКлюч профиля: WPFInstallTestApp"
         }
 
         It "marks free and open source apps with the corner badge only" {

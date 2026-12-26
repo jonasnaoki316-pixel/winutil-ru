@@ -200,7 +200,7 @@ function Invoke-WPFFixesUpdate {
     Write-Progress -Id 10 -ParentId 0 -Activity "Forcing discovery" -Status "Completed" -PercentComplete 100
     Write-Progress -Id 0 -Activity "Repairing Windows Update" -Status "Completed" -PercentComplete 100
 
-    Show-WinUtilMessage -Message "Stock settings loaded.`n Please reboot your computer" -Title "Reset Windows Update" -Button "OK" -Icon "Information" | Out-Null
+    Show-WinUtilMessage -Message "Восстановлены стандартные настройки.`n Перезагрузите компьютер." -Title "Сброс Центра обновления" -Button "OK" -Icon "Information" | Out-Null
 
     # Remove the progress bars
     foreach ($id in 0..10) {

@@ -19,7 +19,7 @@ function Invoke-WPFGetInstalled {
     } -ScriptBlock {
         param($Checkbox, $ManagerPreference)
 
-        Step-WinUtilJob -Status "Checking what is already installed" -State "Indeterminate"
+        Step-WinUtilJob -Status "Поиск установленных приложений" -State "Indeterminate"
 
         $found = @()
         if ($Checkbox -eq "winget") {

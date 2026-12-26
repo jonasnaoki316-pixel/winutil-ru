@@ -1,6 +1,6 @@
 function Invoke-WPFAppxInstall {
     if ($null -eq $sync.selectedAppx -or $sync.selectedAppx.Count -eq 0) {
-        Show-WinUtilMessage -Message "No AppX Package selected" -Title "Error" -Button "OK" -Icon "Error"
+        Show-WinUtilMessage -Message "Не выбран ни один пакет AppX." -Title "Ошибка" -Button "OK" -Icon "Error"
         return
     }
 
@@ -18,7 +18,7 @@ function Invoke-WPFAppxInstall {
             $app = $Apps[$Selected[$index]]
             $position = $index + 1
 
-            Step-WinUtilJob -Status "Installing $($app.Content) ($position/$totalPackages)" -Percent ([int](($index / $totalPackages) * 100))
+            Step-WinUtilJob -Status "Установка $($app.Content) ($position/$totalPackages)" -Percent ([int](($index / $totalPackages) * 100))
             Write-Host "Installing $($app.Content)"
             $appResults = @(Install-WinUtilAPPX -Name $app.PackageId -StoreId $app.StoreId)
             $results += $appResults

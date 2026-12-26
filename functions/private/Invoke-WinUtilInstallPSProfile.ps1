@@ -103,7 +103,7 @@ function Invoke-WinUtilInstallPSProfile {
 
     $pwshPath = Get-WinUtilPowerShell7Path
     if (-not $pwshPath) {
-        Step-WinUtilJob -Status "Installing PowerShell 7" -State "Indeterminate"
+        Step-WinUtilJob -Status "Установка PowerShell 7" -State "Indeterminate"
         Write-WinUtilLog -Component "Feature" -Message "PowerShell 7 not found, installing it first."
 
         Install-WinUtilProgramWinget -Action Install -Programs @("Microsoft.PowerShell") | Out-Null
@@ -116,7 +116,7 @@ function Invoke-WinUtilInstallPSProfile {
         }
     }
 
-    Step-WinUtilJob -Status "Running the profile setup" -State "Indeterminate"
+    Step-WinUtilJob -Status "Настройка профиля" -State "Indeterminate"
 
     $setupUrl = "https://github.com/ChrisTitusTech/powershell-profile/raw/main/setup.ps1"
     # Stop in the child, so a setup failure is a nonzero exit rather than a logged error and a

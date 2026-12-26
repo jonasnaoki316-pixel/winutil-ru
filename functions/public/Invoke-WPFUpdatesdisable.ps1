@@ -76,8 +76,8 @@ function Invoke-WPFUpdatesdisable {
 
 function Confirm-WPFUpdatesdisable {
     $confirmation = Show-WinUtilMessage `
-        -Message "Disabling Windows Update stops update services, disables scheduled tasks, and clears downloaded update files. Security updates will not be installed until defaults are restored. Continue?" `
-        -Title "Disable Windows Update?" `
+        -Message "Службы обновления будут остановлены, задачи планировщика отключены, а загруженные обновления удалены. Обновления безопасности не будут устанавливаться до восстановления настроек по умолчанию. Продолжить?" `
+        -Title "Отключить обновления Windows?" `
         -Button "YesNo" `
         -Icon "Warning"
 

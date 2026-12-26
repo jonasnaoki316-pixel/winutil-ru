@@ -7,7 +7,7 @@ function Invoke-WPFUltimatePerformance ([switch]$Enable) {
     #>
 
     if ($Enable) {
-        Step-WinUtilJob -Status "Adding the Ultimate Performance power plan" -State "Indeterminate"
+        Step-WinUtilJob -Status "Добавление схемы максимальной производительности" -State "Indeterminate"
         Write-WinUtilLog -Component "Power" -Message "Duplicating and activating the Ultimate Performance power plan."
 
         $duplicated = powercfg /duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61
@@ -27,7 +27,7 @@ function Invoke-WPFUltimatePerformance ([switch]$Enable) {
 
         Write-WinUtilLog -Component "Power" -Message "Ultimate Performance power plan installed and activated."
     } else {
-        Step-WinUtilJob -Status "Restoring the default power plans" -State "Indeterminate"
+        Step-WinUtilJob -Status "Восстановление стандартных схем питания" -State "Indeterminate"
         Write-WinUtilLog -Component "Power" -Message "Restoring the default power schemes."
 
         powercfg /restoredefaultschemes

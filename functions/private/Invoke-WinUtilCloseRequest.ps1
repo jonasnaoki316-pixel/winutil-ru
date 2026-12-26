@@ -23,7 +23,7 @@ function Invoke-WinUtilCloseRequest {
     )
 
     if (-not $sync.ActiveJob) {
-        $discard = Show-WinUtilJobCloseMessage -Button "YesNo" -Icon "Warning" -Title "Queued operations" -Message "Nothing is running. $QueuedCount queued operation(s) will be discarded.`n`nClose WinUtil anyway?"
+        $discard = Show-WinUtilJobCloseMessage -Button "YesNo" -Icon "Warning" -Title "Очередь операций" -Message "Нет активных операций. Будут отменены задания в очереди ($QueuedCount).`n`nВсё равно закрыть WinUtil?"
         if ("$discard" -ne "Yes") {
             Write-WinUtilLog -Component "UI" -Message "Close cancelled, $QueuedCount operation(s) are still queued."
             return
@@ -43,21 +43,21 @@ function Invoke-WinUtilCloseRequest {
         return
     }
 
-    $queuedNote = if ($QueuedCount -gt 0) { "`n$QueuedCount queued operation(s) will be discarded.`n" } else { "" }
+    $queuedNote = if ($QueuedCount -gt 0) { "`nБудут отменены задания в очереди ($QueuedCount).`n" } else { "" }
 
     # The question carries the meaning rather than naming buttons: Windows labels them in its own
     # language, so "Yes" in the text would not match a button reading "Ja". The stated minute
     # bound is Wait-WinUtilRemainingWork's default, so a user who chooses to wait knows when the
     # stop is requested anyway.
-    $answer = Show-WinUtilJobCloseMessage -Button "YesNoCancel" -Icon "Warning" -Title "$RunningJob is still running" -Message @"
-$RunningJob has not finished yet.
+    $answer = Show-WinUtilJobCloseMessage -Button "YesNoCancel" -Icon "Warning" -Title "Операция «$RunningJob» ещё выполняется" -Message @"
+Операция «$RunningJob» ещё не завершена.
 $queuedNote
-Close the window and let it finish in the console?
+Закрыть окно и продолжить выполнение в консоли?
 
-WinUtil will exit on its own when the job is done. It waits up to 120
-minutes, then requests that the job stop and exits. If you choose not to
-wait, WinUtil requests a stop and closes now. An installer already running
-may continue until it returns. Cancel keeps WinUtil open.
+WinUtil закроется после завершения операции. Через 120 минут ожидания
+программа запросит остановку и закроется. Если отказаться от ожидания,
+WinUtil запросит остановку и закроется сразу. Уже запущенный установщик
+может продолжить работу. Нажмите «Отмена», чтобы оставить окно открытым.
 "@
 
     switch ("$answer") {
@@ -77,7 +77,7 @@ may continue until it returns. Cancel keeps WinUtil open.
             Write-WinUtilLog -Component "UI" -Message "Close requested: stopping $RunningJob."
             # The job ending must not hand its slot to a queued one while the window closes
             $null = Stop-WinUtilQueuedWork
-            Step-WinUtilJob -Status "Stopping $RunningJob" -State "Indeterminate"
+            Step-WinUtilJob -Status "Остановка: $RunningJob" -State "Indeterminate"
             $sync.ForceClose = $true
 
             # Close the window first. The main thread owns pool shutdown after ShowDialog

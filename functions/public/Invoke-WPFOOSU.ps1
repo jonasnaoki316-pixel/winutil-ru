@@ -15,10 +15,10 @@ function Invoke-WPFOOSU {
             } else {
                 "$percent%"
             }
-            Step-WinUtilJob -Status "Downloading O&O ShutUp10++ ($progress)" -Percent $percent
+            Step-WinUtilJob -Status "Загрузка O&O ShutUp10++ ($progress)" -Percent $percent
         }
 
-        Step-WinUtilJob -Status "Launching O&O ShutUp10++" -Percent 100
+        Step-WinUtilJob -Status "Запуск O&O ShutUp10++" -Percent 100
         Start-Process -FilePath $DownloadPath
         Write-WinUtilLog -Component "OOSU" -Message "O&O ShutUp10++ launched."
     }

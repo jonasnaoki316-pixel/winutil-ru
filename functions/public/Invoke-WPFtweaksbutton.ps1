@@ -13,7 +13,7 @@ function Invoke-WPFtweaksbutton {
   }
 
   if ($Tweaks.count -eq 0 -and $dnsProvider -eq "Default") {
-    Show-WinUtilMessage -Message "Please check the tweaks you wish to perform." -Title "WinUtil" -Button "OK" -Icon "Warning"
+    Show-WinUtilMessage -Message "Отметьте настройки, которые нужно применить." -Title "WinUtil" -Button "OK" -Icon "Warning"
     return
   }
 
@@ -32,7 +32,7 @@ function Invoke-WPFtweaksbutton {
     $completedSteps = 0
 
     if ($Tweaks -contains $restorePointTweak) {
-      Step-WinUtilJob -Status "Creating restore point" -Percent 0
+      Step-WinUtilJob -Status "Создание точки восстановления" -Percent 0
       Write-WinUtilLog -Component "Tweaks" -Message "Creating restore point before applying selected tweaks."
       Measure-WinUtilStep -Scope "Tweaks" -Name $restorePointTweak -ScriptBlock {
         Invoke-WinUtilTweaks $restorePointTweak
@@ -54,7 +54,7 @@ function Invoke-WPFtweaksbutton {
 
     foreach ($tweak in $tweaksToRun) {
       $tweakLabel = Get-WinUtilTweakDisplayName -Key $tweak
-      Step-WinUtilJob -Status "Applying $tweakLabel ($($completedSteps + 1)/$totalSteps)" -Percent ([int](($completedSteps / $totalSteps) * 100))
+      Step-WinUtilJob -Status "Применение: $tweakLabel ($($completedSteps + 1)/$totalSteps)" -Percent ([int](($completedSteps / $totalSteps) * 100))
       Measure-WinUtilStep -Scope "Tweaks" -Name $tweak -ScriptBlock {
         Invoke-WinUtilTweaks $tweak
       }
