@@ -1,63 +1,30 @@
-# Chris Titus Tech's Windows Utility
+# WinUtil RU
 
-[![Version](https://img.shields.io/github/v/release/ChrisTitusTech/winutil?color=%230567ff&label=Latest%20Release&style=for-the-badge)](https://github.com/ChrisTitusTech/winutil/releases/latest)
-![Downloads](https://img.shields.io/github/downloads/ChrisTitusTech/winutil/winutil.ps1?label=Total%20Downloads&style=for-the-badge)
-[![Discord](https://dcbadge.limes.pink/api/server/https://discord.gg/RUbZUZyByQ?theme=default-inverted&style=for-the-badge)](https://discord.gg/RUbZUZyByQ)
+Неофициальный русский перевод [Windows Utility от Chris Titus Tech](https://github.com/ChrisTitusTech/winutil).
 
-A curated compilation of Windows system tasks to streamline **installs**, debloat with **tweaks**, troubleshoot with **config**, and configure **Windows updates**. Run it fresh on every new Windows install.
+**[Скачать сборку RU 1 (ZIP)](https://raw.githubusercontent.com/jonasnaoki316-pixel/winutil-ru/packages/WinUtil-RU.zip)** · [Все релизы](https://github.com/jonasnaoki316-pixel/winutil-ru/releases)
 
-![Title Screen](docs/src/assets/branding/title-screen.png)
+## Запуск одной командой
 
-
----
-
-## Quick Start
-
-> **WinUtil must be run as Administrator** because it performs system-wide changes.
-
-Open PowerShell or Terminal as admin, then run:
-
-**Stable Branch (recommended)**
-```ps1
-irm https://christitus.com/win | iex
-```
-
-**Development Branch**
-```ps1
-irm https://christitus.com/windev | iex
-```
-
-### How to open an admin terminal
-
-- **Start menu:** Right-click Start → *Windows PowerShell (Admin)* or *Terminal (Admin)*
-- **Search:** Press the `Windows key`, and type `PowerShell` or `Terminal`, then `Ctrl + Shift + Enter`
-
----
-
-## Automation / Presets
-
-Apply a predefined configuration without manual selection:
+Откройте PowerShell от имени администратора и выполните команду ниже. Она запускает [загрузчик](start-ru.ps1), который сверяет SHA-256 скрипта перед запуском последнего релиза.
 
 ```powershell
-& ([ScriptBlock]::Create((irm https://christitus.com/win))) -Preset Standard
+irm https://raw.githubusercontent.com/jonasnaoki316-pixel/winutil-ru/main/start-ru.ps1 | iex
 ```
 
-| Preset | Description |
-|--------|-------------|
-| `Standard` | Balanced defaults for most users |
-| `Minimal` | Minimal changes to suit every user |
-| `Advanced` | Deep tweaks for power users |
+## Запуск из архива
 
-To view exactly what each preset does, see:
-https://github.com/ChrisTitusTech/winutil/blob/main/config/preset.json
+Распакуйте ZIP. В PowerShell от имени администратора перейдите в папку с файлом `winutil.ps1` и выполните команду ниже.
 
----
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File ".\winutil.ps1"
+```
 
-## Build & Develop
+WinUtil изменяет системные настройки. Перед применением проверьте выбранные пункты. Часть описаний переведена автоматически.
 
-See https://github.com/ChrisTitusTech/winutil/blob/main/.github/CONTRIBUTING.md
+## Сборка из исходников
 
----
+Из корневой папки проекта выполните `.\Compile.ps1`, затем `.\tools\Test-RussianBuild.ps1`. При изменениях исходного кода в main GitHub Actions собирает и проверяет русскую версию на Windows.
 
 ## Resources
 
